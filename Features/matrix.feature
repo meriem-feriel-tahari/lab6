@@ -1,9 +1,8 @@
 Feature: Matrix
-
-
+  Background:
+    Given I have A Matrix
 
   Scenario: Determinant
-    Given I have A Matrix
     When I compute determinant of
       | col1 | col2 | col3 |
       | 1    | 2  | 3      |
@@ -20,9 +19,7 @@ Feature: Matrix
       | col1 | col2 | col3 |
       | 1    | 3  | 5      |
       | 2    | 4  | 6      |
-Feature: Matrix
-  Background:
-    Given I have A Matrix
+
 
   Scenario: Cofactor
     When I compute cofactor of
