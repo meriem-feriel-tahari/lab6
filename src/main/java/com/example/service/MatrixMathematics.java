@@ -1,4 +1,4 @@
-package com.example.service;
+package com.example.service.;
 
 
 import com.example.model.Matrix;
@@ -12,10 +12,10 @@ public class MatrixMathematics {
     private MatrixMathematics(){}
 
 
-    public static double determinant(Matrix matrix) throws NoSquareException {
+    public static double determinant(Matrix matrix) throws com.example.exception.NoSquareException {
         int m = 0;
         if (!matrix.isSquare())
-            throw new NoSquareException("matrix need to be square.");
+            throw new com.example.exception.NoSquareException("matrix need to be square.");
         if (matrix.size() == 1){
             return matrix.getValueAt(0, 0);
         }
@@ -53,15 +53,11 @@ public class MatrixMathematics {
         return mat;
     }
 
-    /**
-     * The cofactor of a matrix
-     * @param matrix
-     * @return
-     * @throws NoSquareException
-     */
+    /// The cofactor of a matrix
+    /// @param matrix
+    /// @return
 
-
-    public static Matrix cofactor(Matrix matrix) throws NoSquareException {
+    public static Matrix cofactor(Matrix matrix) throws com.example.exception.NoSquareException {
         Matrix mat = new Matrix(matrix.getNrows(), matrix.getNcols());
         for (int i=0;i<matrix.getNrows();i++) {
             for (int j=0; j<matrix.getNcols();j++) {
@@ -71,5 +67,37 @@ public class MatrixMathematics {
 
         return mat;
     }
+
+}
+
+
+public static Matrix transpose(Matrix matrix) {
+    Matrix transposedMatrix = new Matrix(matrix.getNcols(), matrix.getNrows());
+    for (int i=0;i<matrix.getNrows();i++) {
+        for (int j=0;j<matrix.getNcols();j++) {
+            transposedMatrix.setValueAt(j, i, matrix.getValueAt(i, j));
+        }
+    }
+    return transposedMatrix;
+}
+
+
+
+/**
+ * Inverse of a matrix - A-1 * A = I where I is the identity matrix
+ * A matrix that have inverse is called non-singular or invertible. If the matrix does not have inverse it is called singular.
+ * For a singular matrix the values of the inverted matrix are either NAN or Infinity
+ * Only square matrices have inverse and the following method will throw exception if the matrix is not square.
+ * @param matrix
+ * @return
+
+ */
+public static Matrix inverse(Matrix matrix) throws com.example.exception.NoSquareException {
+    double det = MatrixMathematics.determinant(matrix);
+    if(det==0) {
+        return null;
+    }
+
+    return (transpose(MatrixMathematics.cofactor(matrix)).multiplyByConstant(1.0/det));
 
 }
